@@ -238,29 +238,25 @@ Use a different output directory for each downsampling scale. The training scrip
 
 ### Evaluation
 
-For a trained student checkpoint, run:
+Use test.py to evaluate the trained DD-LRFER student model under different resolution degradation scales (×2, ×4, and ×8). The evaluation follows the same low-resolution degradation procedure as training.
 
-```bash
-python test.py \
-  --scale 4 \
-  --checkpoint /path/to/output/rafdb_x4/best_model.pth \
-  --data-dir /path/to/rafdb \
-  --student-init-checkpoint /path/to/resnet18_msceleb.pth \
-  --output /path/to/output/rafdb_x4/predictions.csv
+Configure the model checkpoint, dataset directory, and degradation scale in test.py:
+
+```python
+scale = 4  # 2, 4, or 8
+
+model = get_model(model_weight="/path/to/best_model.pth")
+
+validate_loader, val_num = data_input.val_data(
+    root_dir="/path/to/rafdb/",
+    batch_size=256
+)
+
+test_acc(model, scale=scale)
 ```
 
-`test.py` reports classification accuracy and saves a CSV containing `sample_index`, `prediction`, and `label`. Evaluation loads the **student only**, not either teacher. The current model constructor still expects its initialization checkpoint when constructing the student.
+Run the evaluation:
 
-**Evaluation-protocol disclosure:** The provided `train.py` evaluates on the folder named `test` after each epoch and selects `best_model.pth` based on that accuracy. Therefore, this checkpoint selection uses the test split rather than a separate validation split. This behavior is documented here so users can interpret reproduction results appropriately.
-
-## Citation
-
-The manuscript title and author list are shown at the top of this README. **Publication venue, DOI, and final BibTeX entry are not provided in the uploaded manuscript**, so no published citation is asserted here. Please use the finalized bibliographic information when available.
-
-## Acknowledgements
-
-The manuscript acknowledges support from the **Sichuan Science and Technology Program (No. 2025ZNSFSC1483)**.
-
-## License
-
-See a `LICENSE` file if one is added to this repository. Third-party datasets, pretrained weights, and model assets remain subject to their own usage and redistribution terms.
+```bash
+python test.py
+```
