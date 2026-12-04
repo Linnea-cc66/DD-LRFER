@@ -3,7 +3,7 @@
 **PyTorch implementation of the method described in:**
 
 > **Dual-Teacher Guided Learning Method with Degradation-aware Facial Relation Modeling for Low-resolution Facial Expression Recognition**  
-> Linjia He, Yuanlun Xie, Yue Yu, Xiaoshuai Hao, and Yijun Lu
+> 
 
 This repository contains the implementation of a dual-teacher-guided learning framework with **degradation-aware facial relation modeling** for low-resolution facial expression recognition (LRFER).
 
